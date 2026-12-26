@@ -1,2 +1,6 @@
-storage/
 node_modules/
+.env
+.env.local
+dist/
+build/
+npm-debug.log*
