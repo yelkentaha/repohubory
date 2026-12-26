@@ -1,0 +1,17 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      HOST: 0.0.0.0
+      PUBLIC_HOST: ${PUBLIC_HOST:?alan adini PUBLIC_HOST ile ver}
+      ALLOW_SIGNUP: ${ALLOW_SIGNUP:-0}
+      TRUST_PROXY: "1" # yalnızca Caddy arkasında; app portu dışarı açılmamalı
+    volumes: [data:/app/storage]
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    command: caddy reverse-proxy --from ${PUBLIC_HOST} --to app:3000
+    volumes: [caddy:/data]
+volumes: { data: {}, caddy: {} }

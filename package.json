@@ -1,0 +1,1 @@
+{"name":"repohubory","private":true,"type":"module","engines":{"node":">=22.13"},"scripts":{"dev":"node --watch-path=public --watch-path=src src/server.mjs","test":"node --test"},"dependencies":{"monaco-editor":"0.52.2"}}
